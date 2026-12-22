@@ -42,6 +42,10 @@ nav .nb{padding:8px 16px}
 .menu a:last-child{border-bottom:0}
 .menu a small{color:var(--mut);font-size:14px}
 .menu a:hover,.menu a:focus-visible{color:var(--red)}
+#fs{position:fixed;right:0;top:76px;bottom:18px;width:40px;z-index:6;touch-action:none;cursor:grab}
+#fs::before{content:'';position:absolute;right:15px;top:0;bottom:0;width:3px;border-radius:2px;background:var(--line);opacity:0;transition:opacity .2s}#fs.drag::before,#fs:hover::before{opacity:1}
+#fsh{position:absolute;right:4px;width:26px;height:58px;border-radius:13px;background:linear-gradient(#f0141e,#a90000);box-shadow:0 3px 12px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#fsh i{display:block;width:12px;height:2px;border-radius:1px;background:#fff}
+#fsl{position:absolute;right:40px;background:#a90000;color:#fff;font:600 15px Poppins,sans-serif;padding:8px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 16px #0005;display:none;transform:translateY(10px)}#fs.drag #fsl:not(:empty){display:block}
 main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
 h2{font-size:22px;line-height:1.2;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
 h2 small{font-size:14px;font-weight:400;color:var(--mut)}
@@ -95,6 +99,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 </div></header>
 <nav><div class="in nb"><button id="mb" class="mb" type="button" aria-expanded="false" aria-controls="cats"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span><span id="mbl">Kategorieë</span></button></div><div id="cats" class="menu" hidden></div></nav>
 <main id="list"></main>
+<div id="fs" aria-hidden="true"><div id="fsl"></div><div id="fsh"><i></i><i></i><i></i></div></div>
 <div id="toast" hidden role="status"></div>
 <div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vb"><h3 id="vt"></h3><small id="vc"></small>
@@ -129,7 +134,7 @@ function render(){
       return `<button class="card" data-i="${k}">${it.tf?`<div class="th doc"><img loading="lazy" src="${esc(it.tf)}" alt=""></div>`:`<div class="th" style="background-image:url(th-${lang}.webp);background-position:${(it.t%12)/11*100}% ${Math.floor(it.t/12)/(DATA.rows[lang]-1)*100}%"></div>`}<b>${esc(it.n)}</b><span>${esc(it.s||c.c)}</span></button>`}).join('')+'</div>';
   });
   $('list').innerHTML=html||`<p class="none">${T[lang].none}</p>`;
-  $('cats').innerHTML=nav?`<div class="in">${nav}</div>`:'';
+  requestAnimationFrame(fsPos);$('cats').innerHTML=nav?`<div class="in">${nav}</div>`:'';
 }
 function setLang(l){lang=l;$('la').setAttribute('aria-pressed',l==='af');$('le').setAttribute('aria-pressed',l==='en');
   document.documentElement.lang=l;$('q').placeholder=T[l].ph;$('vxl').textContent=T[l].close;$('mbl').textContent=T[l].cats;$('vsl').textContent=T[l].share;$('vdl').textContent=T[l].save;try{localStorage.setItem('agricol-lang',l)}catch(e){}render()}
@@ -157,6 +162,16 @@ async function save(){const it=shown[cur];if(!it)return;toast(T[lang].prep);
   await saveFiles(files)}
 function close(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setBig(false);$('viewer').hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const b=document.querySelector(`.card[data-i="${cur}"]`);if(b)b.focus()}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
+
+const fs=$('fs'),fsh=$('fsh'),fsl=$('fsl');
+function fsMax(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
+function fsPos(){const max=fsMax();fs.style.display=max>innerHeight*0.8?'':'none';const tr=fs.clientHeight-fsh.offsetHeight;fsh.style.top=(max>0?Math.min(1,scrollY/max)*tr:0)+'px'}
+function fsLabel(){let c='';document.querySelectorAll('#list h2').forEach(h=>{if(h.getBoundingClientRect().top<140)c=(h.firstChild&&h.firstChild.textContent||'').trim()});fsl.textContent=c;fsl.style.top=fsh.style.top}
+function fsGo(y){const r=fs.getBoundingClientRect();const tr=r.height-fsh.offsetHeight;const f=Math.min(1,Math.max(0,(y-r.top-fsh.offsetHeight/2)/tr));window.scrollTo(0,f*fsMax());fsPos();fsLabel()}
+fs.addEventListener('pointerdown',e=>{e.preventDefault();try{fs.setPointerCapture(e.pointerId)}catch(_){}fs.classList.add('drag');fsGo(e.clientY)});
+fs.addEventListener('pointermove',e=>{if(fs.classList.contains('drag')){e.preventDefault();fsGo(e.clientY)}});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>fs.addEventListener(t,()=>fs.classList.remove('drag')));
+addEventListener('scroll',fsPos,{passive:true});addEventListener('resize',fsPos);
 function menu(on){$('cats').hidden=!on;$('mb').setAttribute('aria-expanded',on)}
 $('mb').addEventListener('click',e=>{e.stopPropagation();menu($('cats').hidden)});
 document.addEventListener('click',e=>{if(!$('cats').hidden&&!e.target.closest('nav'))menu(false)});

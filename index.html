@@ -68,12 +68,13 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 .stage.big{align-items:flex-start;justify-content:flex-start}
 .stage.big img{max-width:none;max-height:none;width:100%;height:auto}
 @media(min-width:900px){.stage.big img{width:min(100%,1300px);margin:0 auto}}
-.vbtn:hover,.vbtn:focus-visible{background:#fff;color:var(--dark)}
+.acts{display:flex;gap:10px}
+@media(hover:hover){.vbtn:hover{background:#fff;color:var(--dark)}}.vbtn:focus-visible{background:#fff;color:var(--dark)}
 .stage{flex:1;position:relative;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px 60px;touch-action:pan-x pan-y pinch-zoom}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 10px 40px #000a}
 .nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:80px;font-size:34px}
 #prev{left:8px}#next{right:8px}
-@media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 60%}.vb .tb{flex:1 1 0;justify-content:center;padding:0 6px;font-size:14px}.logo img{height:54px}.seg{margin-left:0}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
+@media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 auto;width:0}.acts{flex:1 1 100%;gap:6px}.acts .tb{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;gap:5px;font-size:14px}.acts .tb svg{width:16px;height:16px;flex:none}.logo img{height:54px}.seg{margin-left:0}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -96,10 +97,10 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 <div id="toast" hidden role="status"></div>
 <div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vb"><h3 id="vt"></h3><small id="vc"></small>
-    <button class="vbtn tb" id="vg" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="vgl">Groot</span></button>
+    <div class="acts"><button class="vbtn tb" id="vg" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="vgl">Groot</span></button>
     <button class="vbtn tb" id="vs" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="vsl">Deel</span></button>
     <button class="vbtn tb" id="vd" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="vdl">Stoor</span></button>
-    <button class="vbtn tb" id="vx" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="vxl">Toe</span></button></div>
+    <button class="vbtn tb" id="vx" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="vxl">Toe</span></button></div></div>
   <div class="stage" id="stage"><img id="vimg" alt=""><div id="vmore" style="display:contents"></div></div>
   <button class="vbtn nav" id="prev" type="button" aria-label="Vorige">&#8249;</button>
   <button class="vbtn nav" id="next" type="button" aria-label="Volgende">&#8250;</button>

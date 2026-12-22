@@ -161,7 +161,12 @@ function menu(on){$('cats').hidden=!on;$('mb').setAttribute('aria-expanded',on)}
 $('mb').addEventListener('click',e=>{e.stopPropagation();menu($('cats').hidden)});
 document.addEventListener('click',e=>{if(!$('cats').hidden&&!e.target.closest('nav'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cats').hidden){menu(false);$('mb').focus()}});
-$('cats').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();menu(false);const h=$(a.dataset.k);if(h)h.scrollIntoView({behavior:'smooth'})});
+function goCat(id){const h=$(id);if(!h)return;const nh=(document.querySelector('nav')||{}).offsetHeight||0;
+  const go=()=>{const y=h.getBoundingClientRect().top+(window.scrollY||document.documentElement.scrollTop)-nh-8;
+    try{window.scrollTo({top:y,behavior:'auto'})}catch(e){window.scrollTo(0,y)}
+    const t=h.getBoundingClientRect().top;if(t<0||t>nh+60){try{h.scrollIntoView({block:'start'})}catch(e){h.scrollIntoView(true)}}};
+  requestAnimationFrame(()=>requestAnimationFrame(go))}
+$('cats').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();e.stopPropagation();menu(false);goCat(a.dataset.k)});
 $('q').addEventListener('input',render);
 $('clr').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 $('la').addEventListener('click',()=>setLang('af'));$('le').addEventListener('click',()=>setLang('en'));

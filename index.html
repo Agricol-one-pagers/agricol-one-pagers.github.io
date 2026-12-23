@@ -82,15 +82,10 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 #prev{left:8px}#next{right:8px}
 @media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 auto;width:0}.acts{flex:1 1 100%;gap:6px}.acts .tb{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;gap:5px;font-size:14px}.acts .tb svg{width:16px;height:16px;flex:none}.logo{padding:8px 12px}.logo img{height:80px}.top{flex-wrap:nowrap;gap:12px}.seg{margin-left:auto;padding:3px}.seg button{font-size:13px;padding:5px 11px;min-height:32px}.sb{margin-top:14px}.sb input{font-size:15px;padding:10px 44px 10px 44px;border-radius:12px}.sb svg{left:14px;width:19px;height:19px}.sb button{width:38px;height:38px;font-size:22px}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#pop{position:fixed;inset:0;z-index:50;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
-#pop[hidden]{display:none}
-#pop .pb{position:relative;max-width:min(680px,100%)}
-#pop img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px #000a}
-#popx{position:absolute;top:-14px;right:-10px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#1d1414;font-size:26px;line-height:42px;cursor:pointer;box-shadow:0 4px 14px #0006}
 </style>
 </head>
 <body>
-<div id="pop" hidden role="dialog" aria-label="Agricol"><div class="pb"><img src="icons/welkom.webp?v=1" alt=""><button id="popx" aria-label="Maak toe">&times;</button></div></div>
+
 <header><div class="in">
   <div class="top">
     <div class="logo"><img src="logo.png" alt="Agricol, aan die groei"></div>
@@ -209,12 +204,7 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="popjs">(function(){var p=document.getElementById('pop');try{if(sessionStorage.getItem('apop'))return;sessionStorage.setItem('apop','1')}catch(e){}
-function shut(pop){if(p.hidden)return;p.hidden=true;if(!pop&&history.state&&history.state.pop)history.back()}
-p.hidden=false;try{history.pushState({pop:1},'')}catch(e){}
-document.getElementById('popx').addEventListener('click',function(){shut()});
-addEventListener('popstate',function(e){if(!(e.state&&e.state.pop))shut(1)})})();</script>
-<script id="upd">(function(){var B='20261223073608',k='aupd',busy=0,tm;
+<script id="upd">(function(){var B='20261223073833',k='aupd',busy=0,tm;
 function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.b||j.b===B)return;
 var s={};try{s=JSON.parse(sessionStorage.getItem(k))||{}}catch(e){}if(s.b!==j.b)s={b:j.b,n:0,t:0};if(s.n>=5)return;
 var w=s.t+s.n*15000-Date.now();if(w>0){clearTimeout(tm);tm=setTimeout(chk,w+100);return}

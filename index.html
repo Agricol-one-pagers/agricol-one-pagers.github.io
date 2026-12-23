@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agricol</title>
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
 <link rel="preload" as="image" href="icons/splash-logo.png?v=1">
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="theme-color" content="#f6f4f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#140c0c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Agricol">
@@ -84,7 +84,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 @media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 auto;width:0}.acts{flex:1 1 100%;gap:6px}.acts .tb{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;gap:5px;font-size:14px}.acts .tb svg{width:16px;height:16px;flex:none}.logo img{height:54px}.seg{margin-left:0}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #spl{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease .25s}
-#spl img{width:150px;height:auto;opacity:0;transform:scale(.7);will-change:transform,opacity}
+#spl img{width:145px;height:auto;opacity:0;transform:scale(.7);will-change:transform,opacity}
 #spl.now img{opacity:1;transform:none}
 #spl.in img{animation:splIn .6s cubic-bezier(.2,.8,.25,1) forwards}
 #spl.go img{animation:splOut .8s cubic-bezier(.5,0,.75,.2) forwards}
@@ -219,5 +219,8 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
+<script id="upd">(function(){var B='20261223071209';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k='aupd';try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){}
+fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}catch(e){}}
+chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 </body>
 </html>

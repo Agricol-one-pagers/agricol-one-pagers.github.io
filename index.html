@@ -81,7 +81,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mut)}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 10px 40px #000a}
 .nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:80px;font-size:34px}
 #prev{left:8px}#next{right:8px}
-@media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 auto;width:0}.acts{flex:1 1 100%;gap:6px}.acts .tb{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;gap:5px;font-size:14px}.acts .tb svg{width:16px;height:16px;flex:none}.logo img{height:54px}.seg{margin-left:0}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
+@media(max-width:600px){.vb{flex-wrap:wrap;gap:8px}.vb h3{flex:1 1 auto;width:0}.acts{flex:1 1 100%;gap:6px}.acts .tb{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;gap:5px;font-size:14px}.acts .tb svg{width:16px;height:16px;flex:none}.logo{padding:8px 12px}.logo img{height:80px}.top{flex-wrap:nowrap;gap:12px}.seg{margin-left:auto;padding:3px}.seg button{font-size:13px;padding:5px 11px;min-height:32px}.sb{margin-top:14px}.sb input{font-size:15px;padding:10px 44px 10px 44px;border-radius:12px}.sb svg{left:14px;width:19px;height:19px}.sb button{width:38px;height:38px;font-size:22px}.stage{padding:8px 4px 70px}.nav{top:auto;bottom:10px;transform:none;height:48px}#prev{left:calc(50% - 56px)}#next{right:calc(50% - 56px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #spl{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease .25s}
 #spl img{width:145px;height:auto;opacity:0;transform:scale(.7);will-change:transform,opacity}
@@ -219,7 +219,7 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="upd">(function(){var B='20261223071209';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k='aupd';try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){}
+<script id="upd">(function(){var B='20261223071351';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k='aupd';try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){}
 fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 </body>

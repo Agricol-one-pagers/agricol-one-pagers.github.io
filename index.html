@@ -153,8 +153,8 @@ function open(i,d){if(!shown.length)return;cur=(i+shown.length)%shown.length;con
 function setBig(on){$('stage').classList.toggle('big',on)}
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)}
 async function mkFiles(it){const pg=it.pg||[it.f+'?v=2'];return Promise.all(pg.map(async(src,k)=>{const r=await fetch(src);const b=await r.blob();const bm=await createImageBitmap(b);
-    const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0);
-    const jb=await new Promise(res=>c.toBlob(res,'image/jpeg',0.9));return new File([jb],'Agricol - '+it.n.replace(/[\\/:*?"<>|]/g,'')+(pg.length>1?' '+(k+1):'')+'.jpg',{type:'image/jpeg'})}))}
+    const sc=Math.max(1,4000/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(bm,0,0,c.width,c.height);
+    const jb=await new Promise(res=>c.toBlob(res,'image/jpeg',0.93));return new File([jb],'Agricol - '+it.n.replace(/[\\/:*?"<>|]/g,'')+(pg.length>1?' '+(k+1):'')+'.jpg',{type:'image/jpeg'})}))}
 async function saveFiles(files){
   try{const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;if(dl){for(const f of files){await dl.save({filename:f.name,data:f})}toast(T[lang].saved);return}}catch(e){if(e&&e.name==='AbortError')return;toast(T[lang].fail);return}
   try{files.forEach((f,k)=>setTimeout(()=>{const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},k*400));toast(T[lang].saved)}catch(e){toast(T[lang].fail)}}
@@ -213,7 +213,7 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="upd">(function(){var B='20261223080029',k='aupd',busy=0,tm;
+<script id="upd">(function(){var B='20261223080819',k='aupd',busy=0,tm;
 function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.b||j.b===B)return;
 var s={};try{s=JSON.parse(sessionStorage.getItem(k))||{}}catch(e){}if(s.b!==j.b)s={b:j.b,n:0,t:0};if(s.n>=5)return;
 var w=s.t+s.n*15000-Date.now();if(w>0){clearTimeout(tm);tm=setTimeout(chk,w+100);return}

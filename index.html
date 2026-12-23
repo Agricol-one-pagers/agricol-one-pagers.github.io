@@ -203,8 +203,13 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="upd">(function(){var B='20261223072506';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k='aupd';try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){}
-fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}catch(e){}}
-chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<script id="upd">(function(){var B='20261223073025',k='aupd',busy=0,tm;
+function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.b||j.b===B)return;
+var s={};try{s=JSON.parse(sessionStorage.getItem(k))||{}}catch(e){}if(s.b!==j.b)s={b:j.b,n:0,t:0};if(s.n>=5)return;
+var w=s.t+s.n*15000-Date.now();if(w>0){clearTimeout(tm);tm=setTimeout(chk,w+100);return}
+s.n++;s.t=Date.now();try{sessionStorage.setItem(k,JSON.stringify(s))}catch(e){return}
+var go=function(){location.reload()};busy=1;fetch(location.pathname,{cache:'reload'}).then(go,go)}).catch(function(){busy=0})}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});addEventListener('pageshow',function(e){if(e.persisted)chk()});addEventListener('online',chk)})();</script>
 </body>
 </html>

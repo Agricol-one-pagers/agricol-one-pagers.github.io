@@ -50,15 +50,15 @@ nav .nb{padding:8px 16px}
 main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
 h2{font-size:22px;line-height:1.2;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
 h2 small{font-size:14px;font-weight:400;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:14px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,120px),1fr));gap:10px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px #0002;border-color:var(--red)}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .th.doc{display:flex;align-items:center;background:#f1ecec}.th.doc img{width:100%;height:auto;display:block}
 .stage.multi{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}.stage.multi img{max-height:none;width:min(100%,1400px);height:auto}
 .th{aspect-ratio:1414/2000;background-color:#fff;background-repeat:no-repeat;background-size:1200% 1300%}
-.card b{display:block;padding:10px 12px 0;font-size:16px;line-height:1.25}
-.card span{display:block;padding:2px 12px 12px;font-size:13px;color:var(--mut)}
+.card b{display:block;padding:7px 8px 0;font-size:13.5px;line-height:1.2}
+.card span{display:block;padding:2px 8px 8px;font-size:11.5px;line-height:1.25;color:var(--mut)}
 .none{padding:40px 0;color:var(--mut);text-align:center}
 #viewer{position:fixed;inset:0;z-index:20;background:#120808f2;display:flex;flex-direction:column}
 #viewer[hidden]{display:none}
@@ -213,7 +213,7 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="upd">(function(){var B='20261223080819',k='aupd',busy=0,tm;
+<script id="upd">(function(){var B='20261223081110',k='aupd',busy=0,tm;
 function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.b||j.b===B)return;
 var s={};try{s=JSON.parse(sessionStorage.getItem(k))||{}}catch(e){}if(s.b!==j.b)s={b:j.b,n:0,t:0};if(s.n>=5)return;
 var w=s.t+s.n*15000-Date.now();if(w>0){clearTimeout(tm);tm=setTimeout(chk,w+100);return}

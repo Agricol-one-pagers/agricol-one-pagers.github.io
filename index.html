@@ -140,8 +140,11 @@ function render(){
 }
 function setLang(l){lang=l;$('la').setAttribute('aria-pressed',l==='af');$('le').setAttribute('aria-pressed',l==='en');
   document.documentElement.lang=l;$('q').placeholder=T[l].ph;$('vxl').textContent=T[l].close;$('mbl').textContent=T[l].cats;$('vsl').textContent=T[l].share;$('vdl').textContent=T[l].save;try{localStorage.setItem('agricol-lang',l)}catch(e){}render()}
-function open(i){if(!shown.length)return;cur=(i+shown.length)%shown.length;const it=shown[cur];
-  const pg=it.pg||[it.f+'?v=2'];const vi=$('vimg');vi.onload=vi.onerror=null;vi.removeAttribute('src');vi.classList.add('ld');$('stage').classList.add('wait');vi.onload=vi.onerror=()=>{vi.classList.remove('ld');$('stage').classList.remove('wait')};vi.src=pg[0];vi.alt=it.n;
+function mvEls(){return [$('vimg'),$('vmore')]}
+function setX(x,tr){mvEls().forEach(e=>{e.style.transition=tr?'transform .24s cubic-bezier(.2,.7,.3,1)':'none';e.style.transform=x?'translateX('+x+'px)':''})}
+let goBusy=0;function go(d){if(goBusy)return;goBusy=1;setX(-d*innerWidth,1);setTimeout(()=>{goBusy=0;open(cur+d,d)},210)}
+function open(i,d){if(!shown.length)return;cur=(i+shown.length)%shown.length;const it=shown[cur];
+  const pg=it.pg||[it.f+'?v=2'];const vi=$('vimg');vi.onload=vi.onerror=null;vi.removeAttribute('src');vi.classList.add('ld');$('stage').classList.add('wait');setX(d?d*innerWidth:0,0);vi.onload=vi.onerror=()=>{vi.classList.remove('ld');$('stage').classList.remove('wait');if(d)requestAnimationFrame(()=>requestAnimationFrame(()=>setX(0,1)))};vi.src=pg[0];vi.alt=it.n;
   $('vmore').innerHTML=pg.slice(1).map(p=>`<img src="${esc(p)}" alt="">`).join('');$('stage').classList.toggle('multi',pg.length>1);$('vt').textContent=it.n;$('vc').textContent=(cur+1)+' / '+shown.length;
   [cur+1,cur-1].forEach(k=>{const x=shown[(k+shown.length)%shown.length];if(x)new Image().src=x.pg?x.pg[0]:x.f+'?v=2'});
   $('stage').scrollTo(0,0);
@@ -163,7 +166,7 @@ async function save(){const it=shown[cur];if(!it)return;toast(T[lang].prep);
   let files=[];try{files=await mkFiles(it)}catch(e){toast(T[lang].fail);return}
   await saveFiles(files)}
 function close(){if(history.state&&history.state.v){history.back();return}doClose()}
-function doClose(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setBig(false);$('viewer').hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const b=document.querySelector(`.card[data-i="${cur}"]`);if(b)b.focus()}
+function doClose(){setX(0,0);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setBig(false);$('viewer').hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const b=document.querySelector(`.card[data-i="${cur}"]`);if(b)b.focus()}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
 
 const fs=$('fs'),fsh=$('fsh'),fsl=$('fsl');
@@ -191,12 +194,18 @@ $('q').addEventListener('input',render);
 $('clr').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 $('la').addEventListener('click',()=>setLang('af'));$('le').addEventListener('click',()=>setLang('en'));
 $('vx').addEventListener('click',close);$('vs').addEventListener('click',share);$('vd').addEventListener('click',save);
-$('prev').addEventListener('click',()=>open(cur-1));$('next').addEventListener('click',()=>open(cur+1));
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
 $('stage').addEventListener('click',e=>{if(e.target===$('stage'))close()});
 document.addEventListener('keydown',e=>{if($('viewer').hidden)return;
-  if(e.key==='Escape')close();else if(e.key==='ArrowRight')open(cur+1);else if(e.key==='ArrowLeft')open(cur-1)});
-let sx=null;$('stage').addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
-$('stage').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50&&(!window.visualViewport||visualViewport.scale<=1.01))open(d<0?cur+1:cur-1)});
+  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+let sx=null,sy=0,st=0,drag=0,dx=0;const zoomed=()=>window.visualViewport&&visualViewport.scale>1.01;
+$('stage').addEventListener('touchstart',e=>{if(e.touches.length!==1||zoomed()||goBusy){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();drag=0;dx=0},{passive:true});
+$('stage').addEventListener('touchmove',e=>{if(sx===null)return;if(e.touches.length!==1){if(drag)setX(0,1);sx=null;return}dx=e.touches[0].clientX-sx;const dy=e.touches[0].clientY-sy;
+  if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2)drag=1;else if(Math.abs(dy)>12){sx=null;return}else return}
+  setX(dx,0)},{passive:true});
+$('stage').addEventListener('touchend',()=>{if(sx===null)return;sx=null;if(!drag)return;drag=0;const v=Math.abs(dx)/Math.max(1,Date.now()-st);
+  if(Math.abs(dx)>innerWidth*0.22||(Math.abs(dx)>40&&v>0.5)){const d=dx<0?1:-1;goBusy=1;setX(-d*innerWidth,1);setTimeout(()=>{goBusy=0;open(cur+d,d)},200)}else setX(0,1)});
+$('stage').addEventListener('touchcancel',()=>{if(drag)setX(0,1);sx=null;drag=0});
 addEventListener('claude:export',e=>e.detail.setRows('#list',shown.map(x=>({Kategorie:x.c,Produk:x.n,Tipe:x.s}))));
 setLang(lang);
 function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)return;if(m[1]!==lang)setLang(m[1]);
@@ -204,7 +213,7 @@ function fromHash(){const m=/^#(af|en)-([a-z0-9-]+)$/.exec(location.hash);if(!m)
 fromHash();addEventListener('hashchange',fromHash);
 }
 </script>
-<script id="upd">(function(){var B='20261223073833',k='aupd',busy=0,tm;
+<script id="upd">(function(){var B='20261223080029',k='aupd',busy=0,tm;
 function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.b||j.b===B)return;
 var s={};try{s=JSON.parse(sessionStorage.getItem(k))||{}}catch(e){}if(s.b!==j.b)s={b:j.b,n:0,t:0};if(s.n>=5)return;
 var w=s.t+s.n*15000-Date.now();if(w>0){clearTimeout(tm);tm=setTimeout(chk,w+100);return}
